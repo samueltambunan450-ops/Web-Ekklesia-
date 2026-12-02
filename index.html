@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Naposo Ekklesia - HKBP Mahanaim Batam</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-church"></i>
+                <span>Naposo Ekklesia</span>
+            </div>
+            <button class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home">Beranda</a></li>
+                <li><a href="#about">Tentang</a></li>
+                <li><a href="#kegiatan">Kegiatan</a></li>
+                <li><a href="#kalender">Kalender</a></li>
+                <li><a href="#program">Program</a></li>
+                <li><a href="#galeri">Galeri</a></li>
+                <li><a href="#kontak">Kontak</a></li>
+                <li><a href="#admin" class="btn-admin"><i class="fas fa-lock"></i> Admin</a></li>
+            </ul>
+            <a href="#gabung" class="btn-primary">Gabung Sekarang</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">BERTUMBUH BERSAMA - NAPOSO EKKLESIA</h1>
+            <p class="hero-subtitle">Bertumbuh dalam Iman, Bersama Anak Muda</p>
+            <p class="hero-tagline">PELAYANAN, PERSEKUTUAN, DAN KREATIVITAS ANAK MUDA HKBP MAHANAIM</p>
+            
+            <div class="hero-info">
+                <div class="info-card">
+                    <i class="fas fa-calendar-alt"></i>
+                    <h3>Ibadah berikutnya</h3>
+                    <p>Minggu, 19:00 WIB</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>Lokasi</h3>
+                    <p>HKBP Mahanaim</p>
+                </div>
+                <div class="info-card">
+                    <a href="#gabung" class="btn-secondary">Gabung</a>
+                </div>
+            </div>
+        </div>
+        <div class="hero-location">
+            <p>HKBP Mahanaim, Batam</p>
+        </div>
+    </section>
+
+    <!-- Kegiatan Unggulan -->
+    <section id="kegiatan-unggulan" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>KEGIATAN UNGGULAN</h2>
+                <p class="section-subtitle">Kegiatan Pilihan</p>
+                <p>Berbagai kegiatan pelayanan, persekutuan, dan pengembangan talenta anak muda</p>
+            </div>
+            <div class="kegiatan-grid" id="kegiatanGrid">
+                <!-- Content will be loaded by JavaScript -->
+            </div>
+            <div class="text-center">
+                <a href="#kegiatan" class="btn-outline">Lihat semua</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kalender Kegiatan Section -->
+    <section id="kalender" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>KALENDER KEGIATAN</h2>
+                <p class="section-subtitle">Jadwal & Agenda Pelayanan</p>
+                <p>Tanggal bertanda memiliki kegiatan. Klik tanggal untuk melihat rincian acara!</p>
+            </div>
+
+            <!-- Category Filter Chips -->
+            <div class="cal-filters-bar">
+                <button class="cal-filter-btn active" data-cat="all">Semua Agenda</button>
+                <button class="cal-filter-btn" data-cat="ibadah"><span class="cal-dot cal-dot-ibadah"></span> Ibadah</button>
+                <button class="cal-filter-btn" data-cat="latihan"><span class="cal-dot cal-dot-latihan"></span> Latihan</button>
+                <button class="cal-filter-btn" data-cat="fellowship"><span class="cal-dot cal-dot-fellowship"></span> Fellowship</button>
+                <button class="cal-filter-btn" data-cat="pelayanan"><span class="cal-dot cal-dot-pelayanan"></span> Pelayanan</button>
+            </div>
+
+            <div class="calendar-layout">
+                <!-- Left: Calendar Card -->
+                <div class="calendar-card">
+                    <div class="calendar-top">
+                        <div class="cal-month-title">
+                            <i class="fas fa-calendar-alt"></i>
+                            <h3 id="calMonthYear">November 2026</h3>
+                        </div>
+                        <div class="cal-nav-buttons">
+                            <button id="calTodayBtn" class="btn-sm-pill">Hari Ini</button>
+                            <button id="calPrevBtn" class="btn-icon-nav" title="Bulan Sebelumnya"><i class="fas fa-chevron-left"></i></button>
+                            <button id="calNextBtn" class="btn-icon-nav" title="Bulan Berikutnya"><i class="fas fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="calendar-week-header">
+                        <div class="col-sun">Min</div>
+                        <div>Sen</div>
+                        <div>Sel</div>
+                        <div>Rab</div>
+                        <div>Kam</div>
+                        <div>Jum</div>
+                        <div class="col-sat">Sab</div>
+                    </div>
+
+                    <div class="calendar-dates-grid" id="calDatesGrid">
+                        <!-- Filled by script.js -->
+                    </div>
+                </div>
+
+                <!-- Right: Agenda & Selected Date Sidebar -->
+                <div class="calendar-side-panel">
+                    <div class="side-panel-card">
+                        <div class="side-panel-header">
+                            <div>
+                                <span class="side-panel-tag">DETAIL TANGGAL</span>
+                                <h4 id="selectedDateHeading">Pilih Tanggal</h4>
+                            </div>
+                            <span id="selectedBadgeCount" class="badge-pill">0</span>
+                        </div>
+                        <div id="selectedDateEventsList" class="events-detail-list">
+                            <p class="empty-text">Pilih tanggal bertanda di kalender untuk melihat kegiatan.</p>
+                        </div>
+                    </div>
+
+                    <div class="side-panel-card upcoming-card">
+                        <div class="side-panel-header">
+                            <h4>Agenda Mendatang</h4>
+                            <span class="text-tag">Naposo</span>
+                        </div>
+                        <div id="upcomingEventsContainer" class="upcoming-events-container">
+                            <!-- Filled by script.js -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Program Pelayanan -->
+    <section id="program" class="section bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2>PROGRAM PELAYANAN</h2>
+                <p class="section-subtitle">Program untuk Setiap Anggota</p>
+                <p>Program rutin mingguan dan program khusus pengembangan spiritual anak muda</p>
+            </div>
+            <div class="program-grid" id="programGrid">
+                <!-- Content will be loaded by JavaScript -->
+            </div>
+            <div class="text-center">
+                <a href="#program" class="btn-outline">Lihat semua program</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Media Kreatif -->
+    <section id="media" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>MEDIA KREATIF</h2>
+                <p class="section-subtitle">Semua Info Naposo di Satu Tempat</p>
+                <p>Ikuti kegiatan dan informasi terbaru kami melalui website dan media sosial</p>
+            </div>
+            <div class="instagram-feed" id="instagramFeed">
+                <!-- Content will be loaded by JavaScript -->
+            </div>
+            <div class="text-center">
+                <a href="#galeri" class="btn-outline">Lihat Galeri</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimoni -->
+    <section id="testimoni" class="section bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2>CERITA ANGGOTA</h2>
+                <p class="section-subtitle">Cerita Bertumbuh Bersama</p>
+            </div>
+            <div class="testimoni-slider" id="testimoniSlider">
+                <!-- Content will be loaded by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-image"></div>
+        <div class="cta-content">
+            <h2>SIAP BERTUMBUH BERSAMA?</h2>
+            <p class="cta-subtitle">Mari Bergabung di Naposo Ekklesia</p>
+            <p>Ayo menjadi bagian dari keluarga besar Naposo dan bertumbuh bersama dalam iman</p>
+            <div class="cta-buttons">
+                <a href="#gabung" class="btn-primary">Gabung Sekarang</a>
+                <a href="#kontak" class="btn-outline-white">Hubungi Kami</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-content">
+                    <h2>Tentang Kami</h2>
+                    <p>Naposo Ekklesia adalah wadah persekutuan dan pelayanan bagi anak-anak muda HKBP Mahanaim Batam. Kami hadir untuk membangun generasi muda yang beriman, berkarakter, dan memiliki talenta dalam melayani Tuhan dan sesama.</p>
+                    <p>Melalui berbagai kegiatan ibadah, persekutuan, dan pengembangan kreativitas, kami bertumbuh bersama dalam kasih Kristus.</p>
+                    
+                    <div class="about-features" id="aboutFeatures">
+                        <!-- Content will be loaded by JavaScript -->
+                    </div>
+                </div>
+                <div class="about-sidebar">
+                    <h3>Kepengurusan BPH 2026-2028</h3>
+                    <div class="bph-list" id="bphList">
+                        <!-- Content will be loaded by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kegiatan Detail -->
+    <section id="kegiatan" class="section bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2>Kegiatan</h2>
+                <p>Kegiatan rutin dan kegiatan khusus Naposo Ekklesia sepanjang tahun</p>
+            </div>
+            <div class="events-grid" id="eventsGrid">
+                <!-- Content will be loaded by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Galeri -->
+    <section id="galeri" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Galeri</h2>
+            </div>
+            <div class="gallery-filter">
+                <button class="filter-btn active" data-filter="all">Semua</button>
+                <button class="filter-btn" data-filter="ibadah">Ibadah</button>
+                <button class="filter-btn" data-filter="retreat">Retreat</button>
+                <button class="filter-btn" data-filter="pelayanan">Pelayanan</button>
+                <button class="filter-btn" data-filter="sosial">Sosial</button>
+            </div>
+            <div class="gallery-grid" id="galleryGrid">
+                <!-- Content will be loaded by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Kontak & Gabung -->
+    <section id="kontak" class="section bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2>Kontak & Bergabung</h2>
+                <p>Tertarik bergabung dengan Naposo Ekklesia? Hubungi kami atau isi formulir di bawah ini</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Alamat</h4>
+                            <p>HKBP Mahanaim<br>Batam, Kepulauan Riau</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Jadwal Ibadah</h4>
+                            <p>Setiap Minggu, 19:00 WIB</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-instagram"></i>
+                        <div>
+                            <h4>Instagram</h4>
+                            <p>@naposo_mahanaim</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-whatsapp"></i>
+                        <div>
+                            <h4>WhatsApp</h4>
+                            <p>+62 812-3456-7890</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form-wrapper" id="gabung">
+                    <form id="contactForm" class="contact-form">
+                        <div class="form-group">
+                            <label for="nama">Nama lengkap</label>
+                            <input type="text" id="nama" name="nama" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="whatsapp">Nomor WhatsApp</label>
+                            <input type="tel" id="whatsapp" name="whatsapp" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="pesan">Pesan</label>
+                            <textarea id="pesan" name="pesan" rows="5"></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary">Kirim</button>
+                    </form>
+                    <div id="formSuccess" class="form-success" style="display: none;">
+                        <i class="fas fa-check-circle"></i>
+                        <h3>Terima kasih, formulir terkirim!</h3>
+                        <p>Ini hanya prototype, jadi data tidak benar-benar disimpan.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3><i class="fas fa-church"></i> Naposo Ekklesia</h3>
+                    <p>HKBP Mahanaim, Batam</p>
+                    <p>Batam, Kepulauan Riau</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Jadwal Ibadah</h4>
+                    <p>Setiap Minggu, 19:00 WIB</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Hubungi Kami</h4>
+                    <p><i class="fab fa-instagram"></i> @naposo_mahanaim</p>
+                    <p><i class="fab fa-whatsapp"></i> +62 812-3456-7890</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Naposo Ekklesia HKBP Mahanaim Batam. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Admin Modal -->
+    <div id="adminModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="adminLogin" class="admin-section">
+                <h2>AREA ADMIN - NAPOSO EKKLESIA</h2>
+                <a href="#home" class="back-link">Kembali ke website</a>
+                <div class="admin-login">
+                    <h3>Masuk Admin</h3>
+                    <p>Khusus pengurus Sie Media Kreatif. Untuk prototype ini, kata sandinya: <strong>naposo</strong></p>
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label for="password">Kata sandi</label>
+                            <input type="password" id="password" name="password" required>
+                        </div>
+                        <div id="loginError" class="error-message" style="display: none;">
+                            Kata sandi salah, coba lagi.
+                        </div>
+                        <button type="submit" class="btn-primary">Masuk</button>
+                    </form>
+                </div>
+            </div>
+            <div id="adminPanel" class="admin-section" style="display: none;">
+                <div class="admin-header">
+                    <h2>Panel Admin</h2>
+                    <button id="logoutBtn" class="btn-outline">Keluar</button>
+                </div>
+
+                <!-- Admin Tabs -->
+                <div class="admin-tabs">
+                    <button id="tabCalendarBtn" class="admin-tab-btn active"><i class="fas fa-calendar-alt"></i> Tandai Kegiatan Kalender</button>
+                    <button id="tabGalleryBtn" class="admin-tab-btn"><i class="fas fa-images"></i> Tambah Foto Galeri</button>
+                </div>
+
+                <!-- Tab 1: Tandai Kegiatan Kalender -->
+                <div id="tabCalendarContent" class="admin-tab-content">
+                    <div class="admin-upload">
+                        <h3>Tandai Tanggal Kegiatan di Kalender</h3>
+                        <p class="admin-hint">Tandai hari apa saja yang ada kegiatan (misal: <strong>Latihan</strong>, <strong>Ibadah</strong>). Kegiatan akan langsung muncul di kalender halaman beranda!</p>
+                        
+                        <form id="adminCalendarForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="calEventDate">Tanggal <span class="text-danger">*</span></label>
+                                    <input type="date" id="calEventDate" name="calEventDate" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="calEventCategory">Kategori <span class="text-danger">*</span></label>
+                                    <select id="calEventCategory" name="calEventCategory" required>
+                                        <option value="latihan">Latihan (Latihan Musik, Song Leader, Choir)</option>
+                                        <option value="ibadah">Ibadah (Ibadah Pemuda, Ibadah Raya)</option>
+                                        <option value="fellowship">Fellowship (Games, Sharing, Rekreasi)</option>
+                                        <option value="pelayanan">Pelayanan (Bakti Sosial, Kunjungan)</option>
+                                        <option value="rapat">Rapat (Rapat Pengurus, Panitia)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="calEventTitle">Nama Kegiatan <span class="text-danger">*</span></label>
+                                <input type="text" id="calEventTitle" name="calEventTitle" placeholder="Contoh: Latihan Musik / Ibadah Pemuda Naposo" required>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="calEventTime">Waktu / Jam</label>
+                                    <input type="text" id="calEventTime" name="calEventTime" placeholder="Contoh: 19:00 WIB" value="19:00 WIB">
+                                </div>
+                                <div class="form-group">
+                                    <label for="calEventLocation">Lokasi</label>
+                                    <input type="text" id="calEventLocation" name="calEventLocation" placeholder="Contoh: HKBP Mahanaim Batam" value="HKBP Mahanaim Batam">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="calEventDesc">Keterangan (Opsional)</label>
+                                <textarea id="calEventDesc" name="calEventDesc" rows="2" placeholder="Catatan atau keterangan kegiatan..."></textarea>
+                            </div>
+
+                            <div id="calEventSuccess" class="success-message" style="display: none;">
+                                <i class="fas fa-check-circle"></i> Kegiatan berhasil ditandai di kalender beranda!
+                            </div>
+
+                            <button type="submit" class="btn-primary"><i class="fas fa-calendar-plus"></i> Tandai di Kalender</button>
+                        </form>
+                    </div>
+
+                    <div class="admin-calendar-list-section">
+                        <h3>Daftar Kegiatan yang Ditandai (<span id="calEventsCount">0</span>)</h3>
+                        <div id="adminCalendarEventsList" class="admin-cal-list">
+                            <!-- Populated by script.js -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 2: Foto Galeri -->
+                <div id="tabGalleryContent" class="admin-tab-content" style="display: none;">
+                    <div class="admin-upload">
+                        <h3>Tambah Foto Kegiatan</h3>
+                        <form id="uploadForm">
+                            <div class="form-group">
+                                <label for="eventTitle">Judul kegiatan</label>
+                                <input type="text" id="eventTitle" name="eventTitle" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="eventDate">Tanggal</label>
+                                <input type="date" id="eventDate" name="eventDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="eventPhoto">Pilih foto</label>
+                                <input type="file" id="eventPhoto" name="eventPhoto" accept="image/*" required>
+                            </div>
+                            <div id="uploadError" class="error-message" style="display: none;"></div>
+                            <button type="submit" class="btn-primary">Tambah ke Galeri</button>
+                        </form>
+                    </div>
+                    <div class="admin-gallery">
+                        <h3>Foto yang sudah ditambahkan (<span id="photoCount">0</span>)</h3>
+                        <div id="adminGalleryGrid" class="admin-gallery-grid">
+                            <p class="empty-message">Belum ada foto. Tambahkan lewat formulir di atas, lalu cek hasilnya di menu Galeri.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
