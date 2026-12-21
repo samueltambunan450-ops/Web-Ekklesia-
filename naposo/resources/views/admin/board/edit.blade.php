@@ -42,6 +42,21 @@
                    class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-blue-bright focus:outline-none">
         </div>
 
+        <div class="grid gap-6 md:grid-cols-2 mb-6">
+            <div>
+                <label class="block text-navy font-semibold mb-2">Unit pelayanan</label>
+                <input type="text" name="unit" value="{{ old('unit', $member->unit) }}" maxlength="255"
+                       placeholder="Contoh: Seksi Musik"
+                       class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-blue-bright focus:outline-none">
+            </div>
+            <div>
+                <label class="block text-navy font-semibold mb-2">Kutipan favorit</label>
+                <input type="text" name="favorite_quote" value="{{ old('favorite_quote', $member->favorite_quote) }}" maxlength="500"
+                       placeholder="Kutipan atau ayat favorit"
+                       class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-blue-bright focus:outline-none">
+            </div>
+        </div>
+
         <!-- Visi, Misi, Program Kerja Section -->
         <div class="bg-blue-50 p-6 rounded-xl mb-6 border-2 border-blue-100">
             <h3 class="text-lg font-bold text-navy mb-4 flex items-center">

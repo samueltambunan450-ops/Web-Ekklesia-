@@ -62,7 +62,7 @@
                 </a>
                 
                 <!-- CTA Button -->
-                <a href="{{ route('contact') }}#join" class="ml-4 relative bg-gradient-to-r from-blue-bright to-cyan-bright text-white px-6 py-3 rounded-full font-bold hover:shadow-xl transition-all duration-300 hover:scale-105 inline-flex items-center group overflow-hidden">
+                <a href="{{ route('join.click') }}" class="ml-4 relative bg-gradient-to-r from-blue-bright to-cyan-bright text-white px-6 py-3 rounded-full font-bold hover:shadow-xl transition-all duration-300 hover:scale-105 inline-flex items-center group overflow-hidden">
                     <div class="absolute inset-0 bg-gradient-to-r from-cyan-bright to-blue-bright opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                     <svg class="w-5 h-5 mr-2 relative z-10 group-hover:rotate-12 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/>
@@ -130,7 +130,7 @@
             </a>
             
             <!-- Mobile CTA -->
-            <a href="{{ route('contact') }}#join" class="flex items-center justify-center bg-gradient-to-r from-blue-bright to-cyan-bright text-white px-6 py-4 rounded-xl font-bold text-center transition-all hover:shadow-xl mt-4 group">
+            <a href="{{ route('join.click') }}" class="flex items-center justify-center bg-gradient-to-r from-blue-bright to-cyan-bright text-white px-6 py-4 rounded-xl font-bold text-center transition-all hover:shadow-xl mt-4 group">
                 <svg class="w-5 h-5 mr-2 group-hover:rotate-12 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/>
                 </svg>

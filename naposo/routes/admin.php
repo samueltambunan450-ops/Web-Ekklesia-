@@ -60,8 +60,63 @@ Route::prefix($adminPath)->group(function () {
 Route::prefix($adminPath)->middleware(['admin.auth'])->group(function () {
     // Dashboard
     Route::get('/', function () {
-        return view('admin.dashboard');
+        $visitorsToday = \Illuminate\Support\Facades\DB::table('visitor_logs')
+            ->whereDate('visit_date', today())
+            ->count();
+        $visitorsTotal = \Illuminate\Support\Facades\DB::table('visitor_logs')->count();
+        $joinClicks = \Illuminate\Support\Facades\DB::table('join_clicks')->count();
+        $topActivities = \App\Models\Activity::where('view_count', '>', 0)
+            ->orderByDesc('view_count')
+            ->take(5)
+            ->get();
+
+        return view('admin.dashboard', compact('visitorsToday', 'visitorsTotal', 'joinClicks', 'topActivities'));
     })->name('admin.dashboard');
+
+    Route::get('/dinding-doa', function () {
+        $prayerRequests = \App\Models\PrayerRequest::latest()->paginate(20);
+        return view('admin.prayers.index', compact('prayerRequests'));
+    })->name('admin.prayers.index');
+
+    Route::patch('/dinding-doa/{prayerRequest}/setujui', function (\App\Models\PrayerRequest $prayerRequest) {
+        $prayerRequest->update(['is_approved' => true]);
+        return back()->with('success', 'Pokok doa disetujui dan ditampilkan.');
+    })->name('admin.prayers.approve');
+
+    Route::delete('/dinding-doa/{prayerRequest}', function (\App\Models\PrayerRequest $prayerRequest) {
+        $prayerRequest->delete();
+        return back()->with('success', 'Pokok doa dihapus.');
+    })->name('admin.prayers.destroy');
+
+    Route::get('/ulang-tahun', function () {
+        $birthdayMembers = \App\Models\BirthdayMember::orderBy('birth_date')->paginate(20);
+        return view('admin.birthdays.index', compact('birthdayMembers'));
+    })->name('admin.birthdays.index');
+
+    Route::post('/ulang-tahun', function (Request $request) {
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'birth_date' => 'required|date|before_or_equal:today',
+        ]);
+        \App\Models\BirthdayMember::create($validated);
+
+        return back()->with('success', 'Data ulang tahun berhasil ditambahkan.');
+    })->name('admin.birthdays.store');
+
+    Route::patch('/ulang-tahun/{birthdayMember}', function (Request $request, \App\Models\BirthdayMember $birthdayMember) {
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'birth_date' => 'required|date|before_or_equal:today',
+        ]);
+        $birthdayMember->update($validated);
+
+        return back()->with('success', 'Data ulang tahun berhasil diperbarui.');
+    })->name('admin.birthdays.update');
+
+    Route::delete('/ulang-tahun/{birthdayMember}', function (\App\Models\BirthdayMember $birthdayMember) {
+        $birthdayMember->delete();
+        return back()->with('success', 'Data ulang tahun berhasil dihapus.');
+    })->name('admin.birthdays.destroy');
 
     // Gallery Routes (Priority - Full CRUD)
     Route::get('/galeri', function () {

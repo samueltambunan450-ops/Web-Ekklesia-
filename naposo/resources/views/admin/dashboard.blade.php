@@ -49,7 +49,7 @@
             <span class="text-3xl font-bold text-navy">{{ \App\Models\BoardMember::count() }}</span>
         </div>
         <h3 class="text-gray-600 font-medium">Pengurus BPH</h3>
-        <p class="text-sm text-gray-500 mt-1">Periode {{ \App\Models\BoardMember::first()->period ?? '2026-2028' }}</p>
+        <p class="text-sm text-gray-500 mt-1">Periode {{ \App\Models\BoardMember::value('period') ?? '2026-2028' }}</p>
     </div>
 
     <!-- Pesan Masuk -->
@@ -66,6 +66,38 @@
         <p class="text-sm text-gray-500 mt-1">{{ \App\Models\Message::count() }} total pesan</p>
     </div>
 </div>
+
+<div class="grid grid-cols-1 gap-6 mb-8 md:grid-cols-3">
+    <div class="rounded-2xl border-l-4 border-cyan-bright bg-white p-6">
+        <p class="text-sm font-semibold text-gray-500">Pengunjung unik hari ini</p>
+        <p class="mt-2 text-3xl font-extrabold text-navy">{{ number_format($visitorsToday) }}</p>
+    </div>
+    <div class="rounded-2xl border-l-4 border-blue-bright bg-white p-6">
+        <p class="text-sm font-semibold text-gray-500">Kunjungan unik tercatat</p>
+        <p class="mt-2 text-3xl font-extrabold text-navy">{{ number_format($visitorsTotal) }}</p>
+    </div>
+    <div class="rounded-2xl border-l-4 border-emerald-500 bg-white p-6">
+        <p class="text-sm font-semibold text-gray-500">Klik tombol Gabung</p>
+        <p class="mt-2 text-3xl font-extrabold text-navy">{{ number_format($joinClicks) }}</p>
+    </div>
+</div>
+
+<section class="mb-8 overflow-hidden rounded-2xl bg-white">
+    <div class="border-b border-gray-100 p-6">
+        <h2 class="text-xl font-bold text-navy">Agenda paling banyak dibuka</h2>
+        <p class="mt-1 text-sm text-gray-500">Jumlah kunjungan halaman detail agenda.</p>
+    </div>
+    <div class="divide-y divide-gray-100">
+        @forelse($topActivities as $activity)
+        <div class="flex items-center justify-between gap-4 px-6 py-4">
+            <span class="font-semibold text-navy">{{ $activity->title }}</span>
+            <span class="rounded-full bg-blue-50 px-3 py-1 text-sm font-bold text-blue-bright">{{ number_format($activity->view_count) }} dibuka</span>
+        </div>
+        @empty
+        <p class="p-6 text-gray-500">Belum ada kunjungan ke halaman detail agenda.</p>
+        @endforelse
+    </div>
+</section>
 
 <!-- Quick Actions -->
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">

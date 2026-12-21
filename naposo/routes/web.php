@@ -25,7 +25,16 @@ Route::get('/', function () {
             'poster_url' => $act->poster_path ? \Storage::url($act->poster_path) : null,
         ];
     });
-    return view('home', compact('activities', 'calendarEvents'));
+    $birthdays = \App\Models\BirthdayMember::query()
+        ->whereMonth('birth_date', now()->month)
+        ->get()
+        ->sortBy(fn ($member) => $member->birth_date->format('d-m'))
+        ->values();
+    $prayerRequests = \App\Models\PrayerRequest::where('is_approved', true)
+        ->latest()
+        ->get();
+
+    return view('home', compact('activities', 'calendarEvents', 'birthdays', 'prayerRequests'));
 })->name('home');
 
 Route::get('/api/kegiatan-kalender', function () {
@@ -121,6 +130,8 @@ Route::get('/kegiatan/{slug}', function ($slug) {
         }])
         ->where('slug', $slug)
         ->firstOrFail();
+
+    $activity->increment('view_count');
     
     $relatedActivities = \App\Models\Activity::where('id', '!=', $activity->id)
         ->where(function ($q) use ($activity) {
@@ -142,6 +153,45 @@ Route::get('/kegiatan/{slug}', function ($slug) {
 
     return view('activity-detail', compact('activity', 'relatedActivities'));
 })->name('activity.show');
+
+Route::post('/pokok-doa', function (\Illuminate\Http\Request $request) {
+    $validated = $request->validate([
+        'body' => 'required|string|min:5|max:2000',
+        'name' => 'nullable|required_unless:is_anonymous,1|string|max:100',
+        'is_anonymous' => 'nullable|boolean',
+    ]);
+
+    \App\Models\PrayerRequest::create([
+        'body' => $validated['body'],
+        'name' => $request->boolean('is_anonymous') ? null : ($validated['name'] ?? null),
+        'is_anonymous' => $request->boolean('is_anonymous'),
+    ]);
+
+    return redirect()->to(route('home') . '#dinding-doa')
+        ->with('success', 'Pokok doa terkirim dan menunggu persetujuan pengurus.');
+})->middleware('throttle:5,1')->name('prayers.store');
+
+Route::post('/pokok-doa/{prayerRequest}/doakan', function (\App\Models\PrayerRequest $prayerRequest, \Illuminate\Http\Request $request) {
+    abort_unless($prayerRequest->is_approved, 404);
+
+    $prayedIds = $request->session()->get('prayed_request_ids', []);
+    if (!in_array($prayerRequest->id, $prayedIds, true)) {
+        $prayerRequest->increment('prayed_count');
+        $prayedIds[] = $prayerRequest->id;
+        $request->session()->put('prayed_request_ids', $prayedIds);
+    }
+
+    return redirect()->to(route('home') . '#dinding-doa')
+        ->with('success', 'Terima kasih sudah mendoakan.');
+})->name('prayers.pray');
+
+Route::get('/gabung', function () {
+    \Illuminate\Support\Facades\DB::table('join_clicks')->insert([
+        'clicked_at' => now(),
+    ]);
+
+    return redirect()->to(route('contact') . '#join');
+})->name('join.click');
 
 Route::post('/kegiatan/{activity}/daftar', [\App\Http\Controllers\ActivityRegistrationController::class, 'store'])
     ->name('activity.register');

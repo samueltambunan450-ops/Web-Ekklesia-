@@ -47,6 +47,12 @@
                 <p class="text-xl text-gray-300">
                     BPH Naposo Ekklesia {{ $member->period }}
                 </p>
+                @if($member->unit)
+                    <p class="mt-3 text-cyan-bright">{{ $member->unit }}</p>
+                @endif
+                @if($member->favorite_quote)
+                    <blockquote class="mt-5 max-w-2xl text-lg italic text-white/90">&ldquo;{{ $member->favorite_quote }}&rdquo;</blockquote>
+                @endif
                 
                 <!-- Back Button -->
                 <div class="mt-8">

@@ -18,6 +18,8 @@ class StoreBoardMemberRequest extends FormRequest
             'position' => 'required|string|max:255',
             'sort_order' => 'required|integer|min:0',
             'period' => 'required|string|max:50',
+            'unit' => 'nullable|string|max:255',
+            'favorite_quote' => 'nullable|string|max:500',
             'photo' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             'vision' => 'nullable|string|max:1000',
             'mission' => 'nullable|string|max:5000',

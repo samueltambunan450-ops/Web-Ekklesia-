@@ -14,6 +14,8 @@ class BoardMember extends Model
         'photo_path',
         'sort_order',
         'period',
+        'unit',
+        'favorite_quote',
         'vision',
         'mission',
         'programs',

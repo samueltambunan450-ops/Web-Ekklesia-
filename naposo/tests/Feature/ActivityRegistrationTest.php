@@ -73,6 +73,25 @@ class ActivityRegistrationTest extends TestCase
         $this->assertDatabaseCount('activity_registrations', 0);
     }
 
+    public function test_activities_with_duplicate_titles_receive_unique_slugs(): void
+    {
+        $first = $this->createActivity(['title' => 'Latihan Koor']);
+        $second = $this->createActivity(['title' => 'Latihan Koor']);
+
+        $this->assertSame('latihan-koor', $first->slug);
+        $this->assertSame('latihan-koor-1', $second->slug);
+    }
+
+    public function test_activity_title_update_receives_a_unique_slug(): void
+    {
+        $this->createActivity(['title' => 'Latihan Koor']);
+        $activity = $this->createActivity(['title' => 'Rapat Naposo']);
+
+        $activity->update(['title' => 'Latihan Koor']);
+
+        $this->assertSame('latihan-koor-1', $activity->fresh()->slug);
+    }
+
     private function createActivity(array $overrides = []): Activity
     {
         return Activity::create(array_merge([

@@ -56,15 +56,30 @@ class Activity extends Model
 
         static::creating(function ($activity) {
             if (empty($activity->slug)) {
-                $activity->slug = Str::slug($activity->title);
+                $activity->slug = static::uniqueSlug($activity);
             }
         });
 
         static::updating(function ($activity) {
             if ($activity->isDirty('title')) {
-                $activity->slug = Str::slug($activity->title);
+                $activity->slug = static::uniqueSlug($activity);
             }
         });
+    }
+
+    private static function uniqueSlug(self $activity): string
+    {
+        $originalSlug = Str::slug($activity->title) ?: 'activity';
+        $slug = $originalSlug;
+        $count = 1;
+
+        while (static::where('slug', $slug)
+            ->where('id', '!=', $activity->id ?? 0)
+            ->exists()) {
+            $slug = $originalSlug . '-' . $count++;
+        }
+
+        return $slug;
     }
 
     public function getFormattedDateAttribute(): string
